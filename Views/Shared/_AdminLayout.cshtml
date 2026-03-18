@@ -1,0 +1,71 @@
+@{
+    // Session kontrolü
+    if (Context.Session.GetString("AdminUser") == null)
+    {
+        Context.Response.Redirect("/Admin/Login");
+        return;
+    }
+    var adminUser = Context.Session.GetString("AdminUser");
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@ViewData["Title"] — NexusHub Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="~/css/site.css" />
+  @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">⬡</div>
+        <div class="logo-text">Nexus<span>Hub</span></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Ana Menü</div>
+        <a class="nav-item" href="/">⊞ Dashboard</a>
+
+        <div class="nav-section-label">Modüller</div>
+        <a class="nav-item" href="/Crypto">₿ Kripto</a>
+        <a class="nav-item" href="/Weather">☁ Hava Durumu</a>
+        <a class="nav-item" href="/Forex">$ Borsa / Döviz</a>
+        <a class="nav-item" href="/Sports">⚽ Spor</a>
+
+        <div class="nav-section-label">Yönetim</div>
+        <a class="nav-item @(ViewData["Active"]?.ToString()=="Admin"?"active":"")" href="/Admin">⚙ Admin Panel</a>
+        <a class="nav-item @(ViewData["Active"]?.ToString()=="Settings"?"active":"")" href="/Admin/Settings">🔑 API Ayarları</a>
+        <a class="nav-item" href="/Admin/Logout" style="color:var(--red)">⎋ Çıkış Yap</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-avatar" style="background:linear-gradient(135deg,var(--accent),var(--purple))">
+          @(adminUser?[0].ToString().ToUpper() ?? "A")
+        </div>
+        <div class="user-info">
+          <div class="user-name">@adminUser</div>
+          <div class="user-role">Administrator</div>
+        </div>
+      </div>
+    </aside>
+
+    <div id="main">
+      <header id="topbar">
+        <div class="topbar-title">@ViewData["Title"]</div>
+        <div style="flex:1"></div>
+        <a href="/Admin" class="topbar-btn">📊</a>
+        <a href="/Admin/Settings" class="topbar-btn">⚙</a>
+        <a href="/Admin/Logout" class="topbar-btn" style="color:var(--red)" title="Çıkış">⎋</a>
+      </header>
+      <div id="content">
+        @RenderBody()
+      </div>
+    </div>
+  </div>
+
+  <script src="~/js/site.js"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,97 @@
+@model SportsViewModel
+@{
+    ViewData["Title"] = "Spor";
+    ViewData["Active"] = "Sports";
+}
+
+<div class="tabs mb-16" id="sports-tabs">
+  <div class="tab active" onclick="showTab('live')">🔴 Canlı (@Model.LiveMatches.Count)</div>
+  <div class="tab" onclick="showTab('today')">📅 Bugün (@Model.TodayMatches.Count)</div>
+  <div class="tab" onclick="showTab('news')">📰 Haberler</div>
+</div>
+
+<!-- LIVE -->
+<div id="tab-live">
+  @if (!Model.LiveMatches.Any())
+  {
+    <div class="empty-state">Şu an canlı maç bulunmuyor</div>
+  }
+  <div class="match-list">
+    @foreach (var m in Model.LiveMatches)
+    {
+      <div class="match-card">
+        <div class="match-league">@m.League</div>
+        <div class="match-teams">
+          <span class="match-team">@m.HomeTeam</span>
+          <span class="match-score">@m.HomeScore - @m.AwayScore</span>
+          <span class="match-team away">@m.AwayTeam</span>
+        </div>
+        <span class="match-status @(m.Status == "LIVE" ? "status-live" : m.Status == "FT" ? "status-ft" : "status-ns")">
+          @(m.Status == "LIVE" ? $"{m.Minute}'" : m.Status == "FT" ? "Bitti" : "Bekliyor")
+        </span>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- TODAY -->
+<div id="tab-today" style="display:none">
+  <div class="match-list">
+    @foreach (var m in Model.TodayMatches)
+    {
+      <div class="match-card">
+        <div class="match-league">@m.League</div>
+        <div class="match-teams">
+          <span class="match-team">@m.HomeTeam</span>
+          <span class="match-score">@m.HomeScore - @m.AwayScore</span>
+          <span class="match-team away">@m.AwayTeam</span>
+        </div>
+        <span class="match-status @(m.Status == "LIVE" ? "status-live" : m.Status == "FT" ? "status-ft" : "status-ns")">
+          @(m.Status == "LIVE" ? $"{m.Minute}'" : m.Status == "FT" ? "Bitti" : "Bekliyor")
+        </span>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- NEWS -->
+<div id="tab-news" style="display:none">
+  <div class="news-grid">
+    @foreach (var n in Model.News)
+    {
+      <a href="@(n.Url ?? "#")" target="_blank" class="news-card">
+        <div class="news-meta-row">
+          <span class="news-src">@n.Source</span>
+          <span style="background:rgba(139,92,246,0.1);color:var(--purple);font-size:10px;padding:2px 6px;border-radius:4px;font-weight:600">@n.Sport</span>
+          <span class="news-time">@TimeAgo(n.PublishedAt)</span>
+        </div>
+        <div class="news-title">@n.Title</div>
+        <div class="news-summary">@n.Summary</div>
+      </a>
+    }
+  </div>
+</div>
+
+@functions {
+    string TimeAgo(string dateStr)
+    {
+        if (!DateTime.TryParse(dateStr, out var dt)) return "";
+        var diff = (int)(DateTime.UtcNow - dt.ToUniversalTime()).TotalSeconds;
+        if (diff < 3600) return $"{diff / 60}dk önce";
+        if (diff < 86400) return $"{diff / 3600}sa önce";
+        return $"{diff / 86400}g önce";
+    }
+}
+
+@section Scripts {
+<script>
+function showTab(name) {
+  ['live','today','news'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t===name ? 'block' : 'none';
+  });
+  document.querySelectorAll('#sports-tabs .tab').forEach((el,i) => {
+    el.classList.toggle('active', ['live','today','news'][i] === name);
+  });
+}
+</script>
+}

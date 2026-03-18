@@ -1,0 +1,28 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/NexusHub/css/site.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-tdq0ObxBtvMcTqfqNraQKKy2\u002B89FqFZ\u002BQdsQiduYSbw="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"15253"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022tdq0ObxBtvMcTqfqNraQKKy2\u002B89FqFZ\u002BQdsQiduYSbw=\u0022"},{"Name":"Last-Modified","Value":"Fri, 13 Mar 2026 13:11:15 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/NexusHub/css/site.denp88fqc4.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"denp88fqc4"},{"Name":"integrity","Value":"sha256-tdq0ObxBtvMcTqfqNraQKKy2\u002B89FqFZ\u002BQdsQiduYSbw="},{"Name":"label","Value":"_content/NexusHub/css/site.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"15253"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022tdq0ObxBtvMcTqfqNraQKKy2\u002B89FqFZ\u002BQdsQiduYSbw=\u0022"},{"Name":"Last-Modified","Value":"Fri, 13 Mar 2026 13:11:15 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/NexusHub/js/site.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\site.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-R5BKL4K8WzexYYcNzgz7Z948BEuuOmq6B6czqQLBkXs="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1505"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022R5BKL4K8WzexYYcNzgz7Z948BEuuOmq6B6czqQLBkXs=\u0022"},{"Name":"Last-Modified","Value":"Fri, 13 Mar 2026 13:11:25 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/NexusHub/js/site.trly9hko2r.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\site.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"trly9hko2r"},{"Name":"integrity","Value":"sha256-R5BKL4K8WzexYYcNzgz7Z948BEuuOmq6B6czqQLBkXs="},{"Name":"label","Value":"_content/NexusHub/js/site.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1505"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022R5BKL4K8WzexYYcNzgz7Z948BEuuOmq6B6czqQLBkXs=\u0022"},{"Name":"Last-Modified","Value":"Fri, 13 Mar 2026 13:11:25 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,101 @@
+@model AdminStats
+@{
+    ViewData["Title"] = "Admin Panel";
+    ViewData["Active"] = "Admin";
+    Layout = "_AdminLayout";
+}
+
+<div class="grid-4 mb-20">
+  <div class="metric-card">
+    <div class="metric-icon">📊</div>
+    <div class="metric-label">Toplam İstek</div>
+    <div class="metric-value" style="font-size:22px">@Model.TotalApiCalls.ToString("N0")</div>
+    <div class="metric-change up">bugün</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-icon">👤</div>
+    <div class="metric-label">Toplam Kullanıcı</div>
+    <div class="metric-value" style="font-size:22px">@Model.TotalUsers</div>
+    <div class="metric-change up">kayıtlı</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-icon">🟢</div>
+    <div class="metric-label">Aktif Oturum</div>
+    <div class="metric-value" style="font-size:22px">@Model.ActiveSessions</div>
+    <div class="metric-change up">şu an</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-icon">⚠</div>
+    <div class="metric-label">Hata Oranı</div>
+    <div class="metric-value" style="font-size:22px">@Model.ErrorRate.ToString("F1")%</div>
+    <div class="metric-change @(Model.ErrorRate > 2 ? "down" : "up")">son 24s</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><span class="card-title">📊 API Kullanım İstatistikleri</span></div>
+    <table class="data-table">
+      <thead>
+        <tr><th>API</th><th>Çağrı</th><th>Ort. Gecikme</th><th>Hata</th><th>Durum</th></tr>
+      </thead>
+      <tbody>
+        @foreach (var a in Model.ApiUsage)
+        {
+          <tr>
+            <td class="fw-600">@a.ApiName</td>
+            <td class="mono">@a.Calls.ToString("N0")</td>
+            <td>
+              <div style="font-size:12px">@a.AvgLatency ms</div>
+              <div class="latency-bar">
+                <div class="latency-fill" style="width:@(Math.Min(a.AvgLatency/5,100))%"></div>
+              </div>
+            </td>
+            <td class="mono" style="font-size:12px;color:@(a.ErrorRate>1?"var(--red)":"var(--green)")">
+              @a.ErrorRate.ToString("F1")%
+            </td>
+            <td>
+              <span class="@(a.Status == "ok" ? "status-ok" : "status-degraded")">
+                ● @(a.Status == "ok" ? "Aktif" : "Sorunlu")
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-title">🔄 Son İstekler</span></div>
+    <div style="max-height:400px;overflow-y:auto">
+      <table class="data-table" style="font-size:12px">
+        <thead>
+          <tr><th>Endpoint</th><th>Kod</th><th>Süre</th><th>IP</th><th>Zaman</th></tr>
+        </thead>
+        <tbody>
+          @foreach (var r in Model.RecentRequests)
+          {
+            <tr>
+              <td class="mono text-muted">@r.Endpoint</td>
+              <td class="@(r.StatusCode < 400 ? "code-ok" : "code-err") mono">@r.StatusCode</td>
+              <td class="mono">@r.Latency.ToString("F0")ms</td>
+              <td class="text-muted">@r.IpAddress</td>
+              <td class="text-muted">@TimeAgo(r.Timestamp)</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+@functions {
+    string TimeAgo(string dateStr)
+    {
+        if (!DateTime.TryParse(dateStr, out var dt)) return "";
+        var diff = (int)(DateTime.UtcNow - dt.ToUniversalTime()).TotalSeconds;
+        if (diff < 60) return $"{diff}s önce";
+        if (diff < 3600) return $"{diff / 60}dk önce";
+        return $"{diff / 3600}sa önce";
+    }
+}

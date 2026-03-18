@@ -1,0 +1,110 @@
+@model ForexViewModel
+@{
+    ViewData["Title"] = "Borsa & Döviz";
+    ViewData["Active"] = "Forex";
+}
+
+<div class="tabs mb-16" id="forex-tabs">
+  <div class="tab active" onclick="showTab('rates')">💱 Döviz Kurları</div>
+  <div class="tab" onclick="showTab('stocks')">📈 Hisseler</div>
+  <div class="tab" onclick="showTab('news')">📰 Haberler</div>
+</div>
+
+<!-- RATES -->
+<div id="tab-rates">
+  <div class="card mb-16">
+    <div class="card-header">
+      <span class="card-title">💱 USD Bazında Kurlar</span>
+      <span class="text-muted" style="font-size:12px">Her 5dk güncellenir</span>
+    </div>
+    <div class="forex-grid">
+      @foreach (var r in Model.Rates)
+      {
+        <div class="forex-item">
+          <div class="forex-pair">USD / @r.Quote</div>
+          <div class="forex-rate mono">@r.Rate.ToString("F4")</div>
+          <div class="forex-change @(r.ChangePercent >= 0 ? "price-up" : "price-down")">
+            @(r.ChangePercent >= 0 ? "▲" : "▼") @Math.Abs(r.ChangePercent).ToString("F2")%
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- STOCKS -->
+<div id="tab-stocks" style="display:none">
+  <div class="card mb-16">
+    <div class="card-header"><span class="card-title">📈 Öne Çıkan Hisseler</span></div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Sembol</th><th>Şirket</th><th>Fiyat</th><th>Değişim</th><th>%</th></tr>
+      </thead>
+      <tbody>
+        @foreach (var s in Model.Stocks)
+        {
+          <tr>
+            <td class="mono fw-600" style="color:var(--accent)">@s.Symbol</td>
+            <td>@s.Name</td>
+            <td class="mono">$@s.Price.ToString("F2")</td>
+            <td class="@(s.Change >= 0 ? "price-up" : "price-down")">
+              @(s.Change >= 0 ? "+" : "")@s.Change.ToString("F2")
+            </td>
+            <td>
+              <span class="pill @(s.ChangePercent >= 0 ? "pill-up" : "pill-down")">
+                @(s.ChangePercent >= 0 ? "+" : "")@s.ChangePercent.ToString("F2")%
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- NEWS -->
+<div id="tab-news" style="display:none">
+  <div class="news-grid">
+    @foreach (var n in Model.News)
+    {
+      <a href="@n.Url" target="_blank" class="news-card">
+        <div class="news-meta-row">
+          <span class="news-src">@n.Source</span>
+          @foreach (var t in n.Tickers.Take(2))
+          {
+            <span style="background:rgba(59,130,246,0.1);color:var(--accent);font-size:10px;padding:2px 6px;border-radius:4px;font-weight:600">@t</span>
+          }
+          <span class="news-time">@TimeAgo(n.PublishedAt)</span>
+        </div>
+        <div class="news-title">@n.Title</div>
+        <div class="news-summary">@n.Summary</div>
+        <span class="sentiment sentiment-@n.Sentiment">@n.Sentiment</span>
+      </a>
+    }
+  </div>
+</div>
+
+@functions {
+    string TimeAgo(string dateStr)
+    {
+        if (!DateTime.TryParse(dateStr, out var dt)) return "";
+        var diff = (int)(DateTime.UtcNow - dt.ToUniversalTime()).TotalSeconds;
+        if (diff < 60) return $"{diff}s önce";
+        if (diff < 3600) return $"{diff / 60}dk önce";
+        if (diff < 86400) return $"{diff / 3600}sa önce";
+        return $"{diff / 86400}g önce";
+    }
+}
+
+@section Scripts {
+<script>
+function showTab(name) {
+  ['rates','stocks','news'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t===name ? 'block' : 'none';
+  });
+  document.querySelectorAll('#forex-tabs .tab').forEach((el,i) => {
+    el.classList.toggle('active', ['rates','stocks','news'][i] === name);
+  });
+}
+</script>
+}

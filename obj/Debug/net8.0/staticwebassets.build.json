@@ -1,0 +1,228 @@
+{
+  "Version": 1,
+  "Hash": "d7AjXO4aJbyT+NGUJAoVfY45snFjhUqVNrKRmCvlzlM=",
+  "Source": "NexusHub",
+  "BasePath": "_content/NexusHub",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "NexusHub/wwwroot",
+      "Source": "NexusHub",
+      "ContentRoot": "/Users/gorkemdikbakan/Desktop/NexusHub/wwwroot/",
+      "BasePath": "_content/NexusHub",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "/Users/gorkemdikbakan/Desktop/NexusHub/wwwroot/css/site.css",
+      "SourceId": "NexusHub",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/gorkemdikbakan/Desktop/NexusHub/wwwroot/",
+      "BasePath": "_content/NexusHub",
+      "RelativePath": "css/site#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "denp88fqc4",
+      "Integrity": "tdq0ObxBtvMcTqfqNraQKKy2+89FqFZ+QdsQiduYSbw=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/css/site.css"
+    },
+    {
+      "Identity": "/Users/gorkemdikbakan/Desktop/NexusHub/wwwroot/js/site.js",
+      "SourceId": "NexusHub",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/gorkemdikbakan/Desktop/NexusHub/wwwroot/",
+      "BasePath": "_content/NexusHub",
+      "RelativePath": "js/site#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "trly9hko2r",
+      "Integrity": "R5BKL4K8WzexYYcNzgz7Z948BEuuOmq6B6czqQLBkXs=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/js/site.js"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "css/site.css",
+      "AssetFile": "/Users/gorkemdikbakan/Desktop/NexusHub/wwwroot/css/site.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "15253"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tdq0ObxBtvMcTqfqNraQKKy2+89FqFZ+QdsQiduYSbw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 13 Mar 2026 13:11:15 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-tdq0ObxBtvMcTqfqNraQKKy2+89FqFZ+QdsQiduYSbw="
+        }
+      ]
+    },
+    {
+      "Route": "css/site.denp88fqc4.css",
+      "AssetFile": "/Users/gorkemdikbakan/Desktop/NexusHub/wwwroot/css/site.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "15253"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tdq0ObxBtvMcTqfqNraQKKy2+89FqFZ+QdsQiduYSbw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 13 Mar 2026 13:11:15 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "denp88fqc4"
+        },
+        {
+          "Name": "label",
+          "Value": "css/site.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-tdq0ObxBtvMcTqfqNraQKKy2+89FqFZ+QdsQiduYSbw="
+        }
+      ]
+    },
+    {
+      "Route": "js/site.js",
+      "AssetFile": "/Users/gorkemdikbakan/Desktop/NexusHub/wwwroot/js/site.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1505"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"R5BKL4K8WzexYYcNzgz7Z948BEuuOmq6B6czqQLBkXs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 13 Mar 2026 13:11:25 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-R5BKL4K8WzexYYcNzgz7Z948BEuuOmq6B6czqQLBkXs="
+        }
+      ]
+    },
+    {
+      "Route": "js/site.trly9hko2r.js",
+      "AssetFile": "/Users/gorkemdikbakan/Desktop/NexusHub/wwwroot/js/site.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1505"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"R5BKL4K8WzexYYcNzgz7Z948BEuuOmq6B6czqQLBkXs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 13 Mar 2026 13:11:25 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "trly9hko2r"
+        },
+        {
+          "Name": "label",
+          "Value": "js/site.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-R5BKL4K8WzexYYcNzgz7Z948BEuuOmq6B6czqQLBkXs="
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Admin Girişi";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Girişi — NexusHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg)">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-big">Nexus<span>Hub</span></div>
+      <p>Admin Paneline Giriş</p>
+    </div>
+
+    @if (Model.ErrorMessage != null)
+    {
+      <div class="alert-error">@Model.ErrorMessage</div>
+    }
+
+    <form asp-action="Login" asp-controller="Admin" method="post">
+      @Html.AntiForgeryToken()
+      <input type="hidden" asp-for="ReturnUrl" />
+
+      <div class="form-group">
+        <label class="form-label">Kullanıcı Adı</label>
+        <input asp-for="Username" class="form-input" placeholder="admin" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Şifre</label>
+        <input asp-for="Password" type="password" class="form-input" placeholder="••••••••" />
+      </div>
+      <button type="submit" class="btn-primary">Giriş Yap</button>
+    </form>
+    <div class="login-hint">demo: admin / Admin123!</div>
+  </div>
+</body>
+</html>

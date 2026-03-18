@@ -1,0 +1,86 @@
+@model WeatherData
+@{
+    ViewData["Title"] = "Hava Durumu";
+    ViewData["Active"] = "Weather";
+    var city = ViewBag.City as string ?? "Istanbul";
+}
+
+<div style="display:flex;gap:12px;margin-bottom:20px;align-items:center;">
+  <form method="get" action="/Weather" style="display:flex;gap:12px;">
+    <input name="city" value="@city" class="form-input" style="width:240px" placeholder="Şehir ara... (örn: Ankara)" />
+    <button type="submit" class="btn-primary" style="width:auto;padding:11px 20px;">Ara</button>
+  </form>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><span class="card-title">📍 @Model.City, @Model.Country</span></div>
+    <div class="weather-main">
+      <div>
+        <div class="weather-city">@Model.City, @Model.Country</div>
+        <div class="weather-desc" style="text-transform:capitalize">@Model.Description</div>
+        <div class="weather-temp">@Model.Temperature.ToString("F1")°C</div>
+      </div>
+      <img src="@Model.Icon" style="width:80px;height:80px" />
+    </div>
+    <div class="weather-meta">
+      <div class="weather-meta-item">
+        <div class="wm-label">Hissedilen</div>
+        <div class="wm-val">@Model.FeelsLike.ToString("F1")°C</div>
+      </div>
+      <div class="weather-meta-item">
+        <div class="wm-label">Nem</div>
+        <div class="wm-val">@Model.Humidity%</div>
+      </div>
+      <div class="weather-meta-item">
+        <div class="wm-label">Rüzgar</div>
+        <div class="wm-val">@Model.WindSpeed m/s</div>
+      </div>
+      <div class="weather-meta-item">
+        <div class="wm-label">Min</div>
+        <div class="wm-val">@Model.TempMin.ToString("F1")°</div>
+      </div>
+      <div class="weather-meta-item">
+        <div class="wm-label">Max</div>
+        <div class="wm-val">@Model.TempMax.ToString("F1")°</div>
+      </div>
+      <div class="weather-meta-item">
+        <div class="wm-label">Durum</div>
+        <div class="wm-val" style="font-size:11px;text-transform:capitalize">@Model.Description</div>
+      </div>
+    </div>
+
+    @if (Model.Hourly.Any())
+    {
+      <div style="margin-top:16px">
+        <div class="card-title" style="margin-bottom:10px">Saatlik Tahmin</div>
+        <div class="forecast-row">
+          @foreach (var h in Model.Hourly)
+          {
+            <div class="forecast-item">
+              <div class="forecast-day">@h.Time</div>
+              <div class="forecast-icon">@h.Icon</div>
+              <div class="forecast-temp">@h.Temp.ToString("F0")°</div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-title">📅 7 Günlük Tahmin</span></div>
+    @foreach (var d in Model.Daily)
+    {
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="width:55px;font-size:13px;color:var(--text2)">@d.Day</div>
+        <div style="font-size:22px">@d.Icon</div>
+        <div style="flex:1;font-size:12px;color:var(--text3)">@d.Description</div>
+        <div class="mono" style="font-size:13px">
+          <span>@d.TempMax.ToString("F0")°</span>
+          <span style="color:var(--text3)"> / @d.TempMin.ToString("F0")°</span>
+        </div>
+      </div>
+    }
+  </div>
+</div>

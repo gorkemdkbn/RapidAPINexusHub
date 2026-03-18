@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@ViewData["Title"] — NexusHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="~/css/site.css" />
+  @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+  <div id="app">
+    <!-- SIDEBAR -->
+    <aside id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">⬡</div>
+        <div class="logo-text">Nexus<span>Hub</span></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Ana Menü</div>
+        <a class="nav-item @(ViewData["Active"]?.ToString()=="Home"?"active":"")" href="/">
+          <span class="icon">⊞</span> Dashboard
+        </a>
+
+        <div class="nav-section-label">Modüller</div>
+        <a class="nav-item @(ViewData["Active"]?.ToString()=="Crypto"?"active":"")" href="/Crypto">
+          <span class="icon">₿</span> Kripto
+        </a>
+        <a class="nav-item @(ViewData["Active"]?.ToString()=="Weather"?"active":"")" href="/Weather">
+          <span class="icon">☁</span> Hava Durumu
+        </a>
+        <a class="nav-item @(ViewData["Active"]?.ToString()=="Forex"?"active":"")" href="/Forex">
+          <span class="icon">$</span> Borsa / Döviz
+        </a>
+        <a class="nav-item @(ViewData["Active"]?.ToString()=="Sports"?"active":"")" href="/Sports">
+          <span class="icon">⚽</span> Spor
+        </a>
+
+        <div class="nav-section-label">Yönetim</div>
+        <a class="nav-item @(ViewData["Active"]?.ToString()=="Admin"?"active":"")" href="/Admin">
+          <span class="icon">⚙</span> Admin Panel
+        </a>
+        <a class="nav-item @(ViewData["Active"]?.ToString()=="Settings"?"active":"")" href="/Admin/Settings">
+          <span class="icon">🔑</span> API Ayarları
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-avatar">N</div>
+        <div class="user-info">
+          <div class="user-name">NexusHub</div>
+          <div class="user-role">v1.0.0</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div id="main">
+      <header id="topbar">
+        <div class="topbar-title">@ViewData["Title"]</div>
+        <div style="flex:1"></div>
+        <a href="/" class="topbar-btn" title="Dashboard">⊞</a>
+        <a href="/Admin" class="topbar-btn" title="Admin">⚙</a>
+      </header>
+
+      <div id="content">
+        @RenderBody()
+      </div>
+    </div>
+  </div>
+
+  <script src="~/js/site.js"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

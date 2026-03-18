@@ -1,0 +1,89 @@
+@{
+    ViewData["Title"] = "API Ayarları";
+    ViewData["Active"] = "Settings";
+    Layout = "_AdminLayout";
+}
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><span class="card-title">🔑 RapidAPI Anahtarları</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="form-group" style="margin:0">
+        <label class="form-label">RapidAPI Master Key</label>
+        <input class="form-input" type="password" placeholder="appsettings.json'dan okunur" />
+        <div style="font-size:11px;color:var(--text3);margin-top:4px">appsettings.json → RapidApi:Key</div>
+      </div>
+      <hr style="border-color:var(--border);border-style:solid;border-width:0 0 1px 0">
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Kripto API Host</label>
+        <input class="form-input" type="text" value="coingecko.p.rapidapi.com" readonly />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Kripto Haber API Host</label>
+        <input class="form-input" type="text" value="cryptocurrency-news2.p.rapidapi.com" readonly />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Hava Durumu API Host</label>
+        <input class="form-input" type="text" value="open-weather13.p.rapidapi.com" readonly />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Döviz API Host</label>
+        <input class="form-input" type="text" value="currency-exchange-rate7.p.rapidapi.com" readonly />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Hisse API Host</label>
+        <input class="form-input" type="text" value="real-time-finance-data.p.rapidapi.com" readonly />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Spor API Host</label>
+        <input class="form-input" type="text" value="api-football-v1.p.rapidapi.com" readonly />
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-title">⏱ Cache Ayarları (dakika)</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Kripto Fiyatları TTL</label>
+        <input class="form-input" type="number" value="2" />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Hava Durumu TTL</label>
+        <input class="form-input" type="number" value="10" />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Döviz Kurları TTL</label>
+        <input class="form-input" type="number" value="5" />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Spor / Maçlar TTL</label>
+        <input class="form-input" type="number" value="3" />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Haberler TTL</label>
+        <input class="form-input" type="number" value="15" />
+      </div>
+    </div>
+    <button class="btn-primary" style="margin-top:16px"
+            onclick="alert('Cache değerlerini appsettings.json → Cache bölümünden kalıcı olarak güncelleyin.')">
+      Kaydet
+    </button>
+
+    <div class="card-header" style="margin-top:24px"><span class="card-title">🔐 Admin Şifre Değiştir</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Mevcut Şifre</label>
+        <input class="form-input" type="password" />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Yeni Şifre</label>
+        <input class="form-input" type="password" />
+      </div>
+    </div>
+    <button class="btn-primary" style="margin-top:16px"
+            onclick="alert('Şifreyi appsettings.json → Admin:Password alanından güncelleyin.')">
+      Şifreyi Güncelle
+    </button>
+  </div>
+</div>

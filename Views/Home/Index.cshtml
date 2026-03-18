@@ -1,0 +1,157 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["Active"] = "Home";
+}
+
+<div class="grid-4 mb-20" id="dash-metrics">
+  @{
+    var btc = Model.TopCryptos.FirstOrDefault(c => c.Symbol == "BTC");
+    var eth = Model.TopCryptos.FirstOrDefault(c => c.Symbol == "ETH");
+    var try_rate = Model.ForexRates.FirstOrDefault(f => f.Quote == "TRY");
+  }
+  <div class="metric-card">
+    <div class="metric-icon">₿</div>
+    <div class="metric-label">Bitcoin (BTC)</div>
+    <div class="metric-value">$@(btc?.Price.ToString("N2") ?? "--")</div>
+    <div class="metric-change @(btc?.ChangePercent24h >= 0 ? "up" : "down")">
+      @(btc?.ChangePercent24h >= 0 ? "▲" : "▼") @Math.Abs(btc?.ChangePercent24h ?? 0).ToString("F2")%
+    </div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-icon">Ξ</div>
+    <div class="metric-label">Ethereum (ETH)</div>
+    <div class="metric-value">$@(eth?.Price.ToString("N2") ?? "--")</div>
+    <div class="metric-change @(eth?.ChangePercent24h >= 0 ? "up" : "down")">
+      @(eth?.ChangePercent24h >= 0 ? "▲" : "▼") @Math.Abs(eth?.ChangePercent24h ?? 0).ToString("F2")%
+    </div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-icon">🌡</div>
+    <div class="metric-label">@(Model.Weather?.City ?? "Hava") Sıcaklık</div>
+    <div class="metric-value">@(Model.Weather?.Temperature.ToString("F1") ?? "--")°C</div>
+    <div class="metric-change up">@(Model.Weather?.Description ?? "")</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-icon">💱</div>
+    <div class="metric-label">USD / TRY</div>
+    <div class="metric-value">@(try_rate?.Rate.ToString("F2") ?? "--")</div>
+    <div class="metric-change @(try_rate?.ChangePercent >= 0 ? "up" : "down")">
+      @(try_rate?.ChangePercent >= 0 ? "▲" : "▼") @Math.Abs(try_rate?.ChangePercent ?? 0).ToString("F2")%
+    </div>
+  </div>
+</div>
+
+<div class="grid-2 mb-20">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">🔥 Top Kripto</span>
+      <a href="/Crypto" class="card-action">Tümünü Gör →</a>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>#</th><th>Coin</th><th>Fiyat</th><th>24s</th></tr></thead>
+      <tbody>
+        @for (int i = 0; i < Model.TopCryptos.Count; i++)
+        {
+          var c = Model.TopCryptos[i];
+          <tr>
+            <td class="text-muted mono">@(i+1)</td>
+            <td>
+              <div class="coin-row">
+                <img src="@c.ImageUrl" class="coin-img" onerror="this.style.display='none'" loading="lazy" />
+                <div>
+                  <div class="coin-name">@c.Symbol</div>
+                  <div class="coin-sub">@c.Name</div>
+                </div>
+              </div>
+            </td>
+            <td class="mono fw-600">$@c.Price.ToString("N2")</td>
+            <td>
+              <span class="pill @(c.ChangePercent24h >= 0 ? "pill-up" : "pill-down")">
+                @(c.ChangePercent24h >= 0 ? "+" : "")@c.ChangePercent24h.ToString("F2")%
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">🌤 Hava Durumu</span>
+      <a href="/Weather" class="card-action">Detay →</a>
+    </div>
+    @if (Model.Weather != null)
+    {
+      <div class="weather-main">
+        <div>
+          <div class="weather-city">@Model.Weather.City, @Model.Weather.Country</div>
+          <div class="weather-desc">@Model.Weather.Description</div>
+          <div class="weather-temp">@Model.Weather.Temperature.ToString("F1")°C</div>
+        </div>
+        <img src="@Model.Weather.Icon" style="width:72px;height:72px" />
+      </div>
+      <div class="weather-meta">
+        <div class="weather-meta-item">
+          <div class="wm-label">Hissedilen</div>
+          <div class="wm-val">@Model.Weather.FeelsLike.ToString("F1")°</div>
+        </div>
+        <div class="weather-meta-item">
+          <div class="wm-label">Nem</div>
+          <div class="wm-val">@Model.Weather.Humidity%</div>
+        </div>
+        <div class="weather-meta-item">
+          <div class="wm-label">Rüzgar</div>
+          <div class="wm-val">@Model.Weather.WindSpeed m/s</div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">⚽ Canlı Maçlar</span>
+      <a href="/Sports" class="card-action">Tümünü Gör →</a>
+    </div>
+    <div class="match-list">
+      @if (!Model.LiveMatches.Any())
+      {
+        <div class="empty-state">Şu an canlı maç bulunmuyor</div>
+      }
+      @foreach (var m in Model.LiveMatches.Take(5))
+      {
+        <div class="match-card">
+          <div class="match-league">@m.League</div>
+          <div class="match-teams">
+            <span class="match-team">@m.HomeTeam</span>
+            <span class="match-score">@m.HomeScore - @m.AwayScore</span>
+            <span class="match-team away">@m.AwayTeam</span>
+          </div>
+          <span class="match-status @(m.Status == "LIVE" ? "status-live" : m.Status == "FT" ? "status-ft" : "status-ns")">
+            @(m.Status == "LIVE" ? $"{m.Minute}'" : m.Status == "FT" ? "Bitti" : "Bekliyor")
+          </span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">📰 Son Haberler</span>
+      <a href="/Crypto" class="card-action">Tümünü Gör →</a>
+    </div>
+    @foreach (var n in Model.LatestNews.Take(4))
+    {
+      <a href="@n.Url" target="_blank" class="news-item">
+        <div class="news-meta-row">
+          <span class="news-src">@n.Source</span>
+          <span class="sentiment @($"sentiment-{n.Sentiment}")">@n.Sentiment</span>
+        </div>
+        <div class="news-title">@n.Title</div>
+      </a>
+    }
+  </div>
+</div>

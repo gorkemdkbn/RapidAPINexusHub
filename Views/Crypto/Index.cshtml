@@ -1,0 +1,105 @@
+@model CryptoViewModel
+@{
+    ViewData["Title"] = "Kripto Para Piyasası";
+    ViewData["Active"] = "Crypto";
+}
+
+<div class="grid-4 mb-20">
+  @{
+    var highlights = new[] { ("BTC","Bitcoin","₿"), ("ETH","Ethereum","Ξ"), ("SOL","Solana","◎"), ("BNB","BNB","⬡") };
+  }
+  @foreach (var (sym, name, icon) in highlights)
+  {
+    var c = Model.Prices.FirstOrDefault(p => p.Symbol == sym);
+    <div class="metric-card">
+      <div class="metric-icon">@icon</div>
+      <div class="metric-label">@name (@sym)</div>
+      <div class="metric-value">$@(c?.Price.ToString("N2") ?? "--")</div>
+      <div class="metric-change @(c?.ChangePercent24h >= 0 ? "up" : "down")">
+        @(c?.ChangePercent24h >= 0 ? "▲" : "▼") @Math.Abs(c?.ChangePercent24h ?? 0).ToString("F2")%
+      </div>
+    </div>
+  }
+</div>
+
+<div class="card mb-20">
+  <div class="card-header">
+    <span class="card-title">📊 Piyasa Fiyatları</span>
+    <span class="text-muted" style="font-size:12px">Her 2dk güncellenir</span>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Coin</th>
+        <th>Fiyat (USD)</th>
+        <th>24s Değişim</th>
+        <th>Market Cap</th>
+        <th>Hacim (24s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (int i = 0; i < Model.Prices.Count; i++)
+      {
+        var c = Model.Prices[i];
+        <tr>
+          <td class="mono text-muted">@(i + 1)</td>
+          <td>
+            <div class="coin-row">
+              <img src="@c.ImageUrl" class="coin-img" onerror="this.style.display='none'" loading="lazy" />
+              <div>
+                <div class="coin-name">@c.Name</div>
+                <div class="coin-sub">@c.Symbol</div>
+              </div>
+            </div>
+          </td>
+          <td class="mono fw-600">$@c.Price.ToString("N2")</td>
+          <td>
+            <span class="pill @(c.ChangePercent24h >= 0 ? "pill-up" : "pill-down")">
+              @(c.ChangePercent24h >= 0 ? "+" : "")@c.ChangePercent24h.ToString("F2")%
+            </span>
+          </td>
+          <td class="text-muted" style="font-size:12px">@FormatBig(c.MarketCap)</td>
+          <td class="text-muted" style="font-size:12px">@FormatBig(c.Volume24h)</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <div class="card-header"><span class="card-title">📰 Kripto Haberler</span></div>
+  <div class="news-grid">
+    @foreach (var n in Model.News)
+    {
+      <a href="@n.Url" target="_blank" class="news-card">
+        <div class="news-meta-row">
+          <span class="news-src">@n.Source</span>
+          <span class="news-time">@TimeAgo(n.PublishedAt)</span>
+        </div>
+        <div class="news-title">@n.Title</div>
+        <div class="news-summary">@n.Summary</div>
+        <span class="sentiment sentiment-@n.Sentiment">@n.Sentiment</span>
+      </a>
+    }
+  </div>
+</div>
+
+@functions {
+    string FormatBig(decimal n)
+    {
+        if (n >= 1_000_000_000_000) return $"${n / 1_000_000_000_000:F2}T";
+        if (n >= 1_000_000_000) return $"${n / 1_000_000_000:F2}B";
+        if (n >= 1_000_000) return $"${n / 1_000_000:F2}M";
+        return $"${n:N0}";
+    }
+    string TimeAgo(string dateStr)
+    {
+        if (!DateTime.TryParse(dateStr, out var dt)) return "";
+        var diff = (int)(DateTime.UtcNow - dt.ToUniversalTime()).TotalSeconds;
+        if (diff < 60) return $"{diff}s önce";
+        if (diff < 3600) return $"{diff / 60}dk önce";
+        if (diff < 86400) return $"{diff / 3600}sa önce";
+        return $"{diff / 86400}g önce";
+    }
+}
